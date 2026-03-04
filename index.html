@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discord Markdown Maker</title>
+    <link rel="stylesheet" href="./styles/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__left">
+        <div class="appmark" aria-hidden="true"></div>
+        <div>
+          <div class="title">Discord Markdown Maker</div>
+          <div class="subtitle">Write on the left, preview on the right.</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button id="btnCopy" class="btn btn--primary" type="button">Copy Markdown</button>
+        <button id="btnClear" class="btn" type="button">Clear</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="panelWrap" aria-label="Editor and preview">
+        <section class="panel panel--editor" aria-label="Writing panel">
+          <div class="panel__header">
+            <div class="panel__title">Writing</div>
+            <div class="panel__meta" id="editorMeta">0 chars</div>
+          </div>
+          <div class="panel__body">
+            <label class="srOnly" for="mdInput">Markdown input</label>
+            <textarea
+              id="mdInput"
+              class="editor"
+              spellcheck="false"
+              placeholder="Type Discord markdown here…
+
+Try:
+**bold**  *italic*  __underline__  ~~strike~~
+`inline code`
+```js
+console.log('code block')
+```
+> quote
+||spoiler||
+"
+            ></textarea>
+          </div>
+          <div class="panel__footer">
+            <span class="hint">Tip: Use the guide below for Discord formatting.</span>
+          </div>
+        </section>
+
+        <section class="panel panel--preview" aria-label="Preview panel">
+          <div class="panel__header">
+            <div class="panel__title">Preview</div>
+            <div class="panel__meta" id="previewMeta">Rendered</div>
+          </div>
+          <div class="panel__body">
+            <div id="preview" class="preview" role="region" aria-live="polite"></div>
+          </div>
+          <div class="panel__footer">
+            <span class="hint">This preview approximates Discord rendering.</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="guide" aria-label="Discord markdown guide">
+        <div class="guide__header">
+          <div class="guide__title">Discord Markdown Guide</div>
+          <div class="guide__subtitle">Click an example to copy it into the editor.</div>
+        </div>
+
+        <div class="guideGrid" id="guideGrid">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="./scripts/main.js"></script>
+  </body>
+</html>
